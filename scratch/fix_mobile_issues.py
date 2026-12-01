@@ -36,7 +36,7 @@ old_pr_box = """                        <!-- Media Contact Box -->
                             <h3 style="margin-top: 0; margin-bottom: 0.8rem; color: var(--clr-primary); font-size: 1.3rem;">Media Contact</h3>
                             <p style="margin-bottom: 0.4rem; font-weight: 600; color: var(--clr-primary);">The Sattvic Method Company</p>
                             <p style="margin-bottom: 0.4rem;">
-                                <strong>Email:</strong> <a href="mailto:sattvicbooks@gmail.com" style="color: var(--clr-primary); text-decoration: underline;">sattvicbooks@gmail.com</a>
+                                <strong>Email:</strong> <a href="mailto:contact@sattvicbooks.com" style="color: var(--clr-primary); text-decoration: underline;">contact@sattvicbooks.com</a>
                             </p>
                             <p style="margin-bottom: 0.4rem;">
                                 <strong>Website:</strong> <a href="https://thesattvicmethodcompany.com/" target="_blank" rel="noopener noreferrer" style="color: var(--clr-primary);">https://thesattvicmethodcompany.com/</a>
@@ -51,7 +51,7 @@ new_pr_box = """                        <!-- Media Contact Box -->
                             <h3 style="margin-top: 0; margin-bottom: 0.8rem; color: var(--clr-primary); font-size: 1.3rem;">Media Contact</h3>
                             <p style="margin-bottom: 0.4rem; font-weight: 600; color: var(--clr-primary);">The Sattvic Method Company</p>
                             <p style="margin-bottom: 0.4rem; overflow-wrap: break-word; word-break: break-word;">
-                                <strong>Email:</strong> <a href="mailto:sattvicbooks@gmail.com" style="color: var(--clr-primary); text-decoration: underline; word-break: break-all;">sattvicbooks@gmail.com</a>
+                                <strong>Email:</strong> <a href="mailto:contact@sattvicbooks.com" style="color: var(--clr-primary); text-decoration: underline; word-break: break-all;">contact@sattvicbooks.com</a>
                             </p>
                             <p style="margin-bottom: 0.4rem; overflow-wrap: break-word; word-break: break-word;">
                                 <strong>Website:</strong> <a href="https://thesattvicmethodcompany.com/" target="_blank" rel="noopener noreferrer" style="color: var(--clr-primary); word-break: break-all; display: inline-block;">https://thesattvicmethodcompany.com/</a>

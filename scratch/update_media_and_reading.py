@@ -21,7 +21,7 @@ if idx_media != -1:
                     <div style="background: #FFFFFF; border: 1.5px solid rgba(197, 160, 89, 0.4); border-radius: 12px; padding: 1.8rem; margin-bottom: 2rem; display: inline-flex; flex-direction: column; gap: 0.8rem; text-align: center; max-width: 520px; width: 100%; box-shadow: 0 4px 18px rgba(44, 30, 20, 0.05);">
                         <div style="font-size: 1.05rem; color: #2C1E14;">
                             <strong style="color: var(--clr-gold-dark, #A07C32); text-transform: uppercase; letter-spacing: 1.2px; font-size: 0.82rem; display: block; margin-bottom: 0.2rem;">Media &amp; Press Contact:</strong>
-                            <a href="mailto:sattvicbooks@gmail.com" style="color: #2C1E14; font-weight: 600; text-decoration: underline; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;"><i class="fa-solid fa-envelope" style="color: var(--clr-gold-dark, #A07C32);"></i> sattvicbooks@gmail.com</a>
+                            <a href="mailto:contact@sattvicbooks.com" style="color: #2C1E14; font-weight: 600; text-decoration: underline; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;"><i class="fa-solid fa-envelope" style="color: var(--clr-gold-dark, #A07C32);"></i> contact@sattvicbooks.com</a>
                         </div>
                         <div style="font-size: 1.05rem; color: #2C1E14;">
                             <strong style="color: var(--clr-gold-dark, #A07C32); text-transform: uppercase; letter-spacing: 1.2px; font-size: 0.82rem; display: block; margin-bottom: 0.2rem;">Website:</strong>
