@@ -113,207 +113,693 @@
             line-height: 1.65;
             overflow-x: hidden;
         }
-        .gwc *, .gwc *::before, .gwc *::after { box-sizing: border-box; }
-        .gwc h1, .gwc h2, .gwc h3 { font-family: 'Playfair Display', Georgia, serif; color: var(--g-ink); line-height: 1.2; margin: 0; }
-        .gwc p { margin: 0; }
-        .gwc .gwc-wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-        .gwc section { padding: 88px 0; }
-        .gwc .gwc-center { text-align: center; }
+
+        .gwc *,
+        .gwc *::before,
+        .gwc *::after {
+            box-sizing: border-box;
+        }
+
+        .gwc h1,
+        .gwc h2,
+        .gwc h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--g-ink);
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        .gwc p {
+            margin: 0;
+        }
+
+        .gwc .gwc-wrap {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .gwc section {
+            padding: 88px 0;
+        }
+
+        .gwc .gwc-center {
+            text-align: center;
+        }
 
         /* Eyebrow + ornament */
         .gwc .gwc-eyebrow {
-            display: inline-flex; align-items: center; gap: .55rem;
-            font-size: .78rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: .22em;
+            text-transform: uppercase;
             color: var(--g-gold-deep);
         }
-        .gwc .gwc-eyebrow.amber { color: var(--g-amber-deep); }
-        .gwc .gwc-ornament { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 auto 18px; color: var(--g-gold); }
-        .gwc .gwc-ornament::before, .gwc .gwc-ornament::after { content: ""; height: 1px; width: 64px; background: linear-gradient(90deg, transparent, var(--g-gold)); }
-        .gwc .gwc-ornament::after { background: linear-gradient(90deg, var(--g-gold), transparent); }
-        .gwc .gwc-title { font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin-bottom: 14px; }
-        .gwc .gwc-lead { color: var(--g-ink-soft); max-width: 620px; margin: 0 auto; font-size: 1.05rem; }
+
+        .gwc .gwc-eyebrow.amber {
+            color: var(--g-amber-deep);
+        }
+
+        .gwc .gwc-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 0 auto 18px;
+            color: var(--g-gold);
+        }
+
+        .gwc .gwc-ornament::before,
+        .gwc .gwc-ornament::after {
+            content: "";
+            height: 1px;
+            width: 64px;
+            background: linear-gradient(90deg, transparent, var(--g-gold));
+        }
+
+        .gwc .gwc-ornament::after {
+            background: linear-gradient(90deg, var(--g-gold), transparent);
+        }
+
+        .gwc .gwc-title {
+            font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+            margin-bottom: 14px;
+        }
+
+        .gwc .gwc-lead {
+            color: var(--g-ink-soft);
+            max-width: 620px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
 
         /* Announcement banner */
         .gwc .gwc-banner {
             background: linear-gradient(90deg, var(--g-gold-rich) 0%, var(--g-gold-deep) 50%, var(--g-gold-rich) 100%);
             color: #FFFDF9;
-            text-align: center; font-size: .92rem; letter-spacing: .04em; padding: 12px 20px;
+            text-align: center;
+            font-size: .92rem;
+            letter-spacing: .04em;
+            padding: 12px 20px;
         }
-        .gwc .gwc-banner strong { color: #FFF3D6; font-weight: 700; }
-        .gwc .gwc-banner i { color: #FFE2A8; margin-right: 8px; }
+
+        .gwc .gwc-banner strong {
+            color: #FFF3D6;
+            font-weight: 700;
+        }
+
+        .gwc .gwc-banner i {
+            color: #FFE2A8;
+            margin-right: 8px;
+        }
 
         /* Hero */
         .gwc .gwc-hero {
-            position: relative; text-align: center; padding: 110px 0 120px;
+            position: relative;
+            text-align: center;
+            padding: 110px 0 120px;
             background:
                 radial-gradient(ellipse 60% 55% at 50% 38%, rgba(217, 142, 58, .18), transparent 70%),
                 radial-gradient(circle at 12% 88%, rgba(197, 160, 89, .14), transparent 45%),
                 linear-gradient(180deg, #FFFCF6 0%, var(--g-sand) 100%);
             overflow: hidden;
         }
+
         .gwc .gwc-hero::before {
             /* faint mandala rings */
-            content: ""; position: absolute; left: 50%; top: 46%; width: 760px; height: 760px; transform: translate(-50%, -50%);
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 46%;
+            width: 760px;
+            height: 760px;
+            transform: translate(-50%, -50%);
             border-radius: 50%;
             background: repeating-radial-gradient(circle, transparent 0 46px, rgba(197, 160, 89, .13) 46px 47px);
             -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%);
-                    mask: radial-gradient(circle, #000 30%, transparent 70%);
+            mask: radial-gradient(circle, #000 30%, transparent 70%);
             pointer-events: none;
         }
-        .gwc .gwc-hero > * { position: relative; }
-        .gwc .gwc-diya { width: 74px; height: auto; margin: 0 auto 22px; display: block; filter: drop-shadow(0 8px 18px rgba(217, 142, 58, .35)); }
-        .gwc .gwc-diya .flame { transform-origin: 50% 100%; animation: gwcFlicker 2.6s ease-in-out infinite; }
-        @keyframes gwcFlicker { 0%,100% { transform: scale(1) rotate(0); } 35% { transform: scale(1.06, .96) rotate(-2deg); } 70% { transform: scale(.97, 1.05) rotate(2deg); } }
-        .gwc .gwc-hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 600; margin: 16px 0 22px; letter-spacing: -.01em; }
-        .gwc .gwc-hero h1 em { font-style: italic; color: var(--g-gold-deep); font-weight: 400; }
-        .gwc .gwc-hero-sub { max-width: 600px; margin: 0 auto; font-size: 1.12rem; color: var(--g-ink-soft); }
-        .gwc .gwc-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 28px 0 34px; }
-        .gwc .gwc-pill {
-            display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
-            background: rgba(255, 255, 255, .8); border: 1px solid var(--g-line); font-size: .88rem; color: var(--g-ink);
+
+        .gwc .gwc-hero>* {
+            position: relative;
         }
-        .gwc .gwc-pill i { color: var(--g-gold-deep); }
-        .gwc .gwc-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-        .gwc .gwc-hero-note { margin-top: 26px; font-size: .88rem; color: var(--g-ink-soft); }
-        .gwc .gwc-hero-note i { color: var(--g-gold); margin-right: 6px; }
+
+        .gwc .gwc-diya {
+            width: 74px;
+            height: auto;
+            margin: 0 auto 22px;
+            display: block;
+            filter: drop-shadow(0 8px 18px rgba(217, 142, 58, .35));
+        }
+
+        .gwc .gwc-diya .flame {
+            transform-origin: 50% 100%;
+            animation: gwcFlicker 2.6s ease-in-out infinite;
+        }
+
+        @keyframes gwcFlicker {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0);
+            }
+
+            35% {
+                transform: scale(1.06, .96) rotate(-2deg);
+            }
+
+            70% {
+                transform: scale(.97, 1.05) rotate(2deg);
+            }
+        }
+
+        .gwc .gwc-hero h1 {
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            font-weight: 600;
+            margin: 16px 0 22px;
+            letter-spacing: -.01em;
+        }
+
+        .gwc .gwc-hero h1 em {
+            font-style: italic;
+            color: var(--g-gold-deep);
+            font-weight: 400;
+        }
+
+        .gwc .gwc-hero-sub {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.12rem;
+            color: var(--g-ink-soft);
+        }
+
+        .gwc .gwc-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 28px 0 34px;
+        }
+
+        .gwc .gwc-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .8);
+            border: 1px solid var(--g-line);
+            font-size: .88rem;
+            color: var(--g-ink);
+        }
+
+        .gwc .gwc-pill i {
+            color: var(--g-gold-deep);
+        }
+
+        .gwc .gwc-cta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .gwc .gwc-hero-note {
+            margin-top: 26px;
+            font-size: .88rem;
+            color: var(--g-ink-soft);
+        }
+
+        .gwc .gwc-hero-note i {
+            color: var(--g-gold);
+            margin-right: 6px;
+        }
 
         /* Buttons */
         .gwc .gwc-btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-            padding: 15px 30px; border-radius: 999px; font-weight: 600; font-size: .98rem; text-decoration: none;
-            transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease; cursor: pointer; border: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: .98rem;
+            text-decoration: none;
+            transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+            cursor: pointer;
+            border: 0;
             font-family: inherit;
         }
-        .gwc .gwc-btn-gold { background: linear-gradient(135deg, var(--g-gold) 0%, var(--g-gold-deep) 100%); color: #fff; box-shadow: 0 12px 24px -12px rgba(168, 131, 61, .8); }
-        .gwc .gwc-btn-gold:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(168, 131, 61, .9); color: #fff; }
-        .gwc .gwc-btn-ghost { background: transparent; color: var(--g-ink); border: 1.5px solid var(--g-gold); }
-        .gwc .gwc-btn-ghost:hover { background: var(--g-gold); color: #fff; }
-        .gwc .gwc-btn:focus-visible { outline: 3px solid var(--g-saffron); outline-offset: 3px; }
+
+        .gwc .gwc-btn-gold {
+            background: linear-gradient(135deg, var(--g-gold) 0%, var(--g-gold-deep) 100%);
+            color: #fff;
+            box-shadow: 0 12px 24px -12px rgba(168, 131, 61, .8);
+        }
+
+        .gwc .gwc-btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px -12px rgba(168, 131, 61, .9);
+            color: #fff;
+        }
+
+        .gwc .gwc-btn-ghost {
+            background: transparent;
+            color: var(--g-ink);
+            border: 1.5px solid var(--g-gold);
+        }
+
+        .gwc .gwc-btn-ghost:hover {
+            background: var(--g-gold);
+            color: #fff;
+        }
+
+        .gwc .gwc-btn:focus-visible {
+            outline: 3px solid var(--g-saffron);
+            outline-offset: 3px;
+        }
 
         /* Sessions */
-        .gwc .gwc-sessions { background: #fff; }
-        .gwc .gwc-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 52px; }
+        .gwc .gwc-sessions {
+            background: #fff;
+        }
+
+        .gwc .gwc-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            margin-top: 52px;
+        }
+
         .gwc .gwc-session {
-            position: relative; padding: 40px 36px 36px; border-radius: var(--g-radius);
-            background: var(--g-cream); border: 1px solid var(--g-line); box-shadow: var(--g-shadow);
+            position: relative;
+            padding: 40px 36px 36px;
+            border-radius: var(--g-radius);
+            background: var(--g-cream);
+            border: 1px solid var(--g-line);
+            box-shadow: var(--g-shadow);
             transition: transform .3s ease;
         }
-        .gwc .gwc-session:hover { transform: translateY(-4px); }
-        .gwc .gwc-session::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; border-radius: var(--g-radius) var(--g-radius) 0 0; background: linear-gradient(90deg, var(--g-saffron), var(--g-gold)); }
-        .gwc .gwc-session.evening::before { background: linear-gradient(90deg, var(--g-gold-deep), var(--g-amber-deep)); }
-        .gwc .gwc-icon {
-            width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem;
-            background: rgba(197, 160, 89, .16); color: var(--g-gold-deep); margin-bottom: 20px;
+
+        .gwc .gwc-session:hover {
+            transform: translateY(-4px);
         }
-        .gwc .evening .gwc-icon { background: rgba(217, 142, 58, .16); color: var(--g-amber-deep); }
-        .gwc .gwc-session h3 { font-size: 1.6rem; margin: 8px 0 6px; }
-        .gwc .gwc-time { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; color: var(--g-ink); margin-bottom: 14px; }
-        .gwc .gwc-time i { color: var(--g-gold-deep); }
-        .gwc .gwc-session p { color: var(--g-ink-soft); }
-        .gwc .gwc-footnote { text-align: center; margin-top: 34px; color: var(--g-ink-soft); font-style: italic; font-family: 'Playfair Display', serif; font-size: 1.08rem; }
+
+        .gwc .gwc-session::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 4px;
+            border-radius: var(--g-radius) var(--g-radius) 0 0;
+            background: linear-gradient(90deg, var(--g-saffron), var(--g-gold));
+        }
+
+        .gwc .gwc-session.evening::before {
+            background: linear-gradient(90deg, var(--g-gold-deep), var(--g-amber-deep));
+        }
+
+        .gwc .gwc-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 1.3rem;
+            background: rgba(197, 160, 89, .16);
+            color: var(--g-gold-deep);
+            margin-bottom: 20px;
+        }
+
+        .gwc .evening .gwc-icon {
+            background: rgba(217, 142, 58, .16);
+            color: var(--g-amber-deep);
+        }
+
+        .gwc .gwc-session h3 {
+            font-size: 1.6rem;
+            margin: 8px 0 6px;
+        }
+
+        .gwc .gwc-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: .92rem;
+            color: var(--g-ink);
+            margin-bottom: 14px;
+        }
+
+        .gwc .gwc-time i {
+            color: var(--g-gold-deep);
+        }
+
+        .gwc .gwc-session p {
+            color: var(--g-ink-soft);
+        }
+
+        .gwc .gwc-footnote {
+            text-align: center;
+            margin-top: 34px;
+            color: var(--g-ink-soft);
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.08rem;
+        }
 
         /* Benefits */
-        .gwc .gwc-benefits { background: var(--g-sand); }
-        .gwc .gwc-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
-        .gwc .gwc-benefit { text-align: center; padding: 38px 28px; background: #fff; border-radius: var(--g-radius); border: 1px solid rgba(197, 160, 89, .25); }
-        .gwc .gwc-benefit .gwc-icon { margin: 0 auto 18px; }
-        .gwc .gwc-benefit h3 { font-size: 1.3rem; margin-bottom: 10px; }
-        .gwc .gwc-benefit p { color: var(--g-ink-soft); font-size: .97rem; }
+        .gwc .gwc-benefits {
+            background: var(--g-sand);
+        }
+
+        .gwc .gwc-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 52px;
+        }
+
+        .gwc .gwc-benefit {
+            text-align: center;
+            padding: 38px 28px;
+            background: #fff;
+            border-radius: var(--g-radius);
+            border: 1px solid rgba(197, 160, 89, .25);
+        }
+
+        .gwc .gwc-benefit .gwc-icon {
+            margin: 0 auto 18px;
+        }
+
+        .gwc .gwc-benefit h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .gwc .gwc-benefit p {
+            color: var(--g-ink-soft);
+            font-size: .97rem;
+        }
 
         /* Inner circle (warm gold-bronze theme replacing green) */
         .gwc .gwc-inner {
-            position: relative; color: #FFFDF9; text-align: center; overflow: hidden;
+            position: relative;
+            color: #FFFDF9;
+            text-align: center;
+            overflow: hidden;
             background:
                 radial-gradient(ellipse at 50% 0%, rgba(255, 232, 179, .28), transparent 62%),
                 linear-gradient(155deg, #B58F46 0%, #8C6A2B 100%);
         }
-        .gwc .gwc-inner h2 { color: #fff; font-size: clamp(1.9rem, 3.6vw, 2.6rem); margin: 14px 0 16px; }
-        .gwc .gwc-inner h2 em { color: #FFF0CC; font-weight: 400; }
-        .gwc .gwc-inner p { max-width: 640px; margin: 0 auto; color: rgba(255, 253, 249, .94); font-size: 1.05rem; }
-        .gwc .gwc-inner .gwc-eyebrow { color: #FFF0CC; }
-        .gwc .gwc-lamps { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 38px 0 30px; list-style: none; padding: 0; }
+
+        .gwc .gwc-inner h2 {
+            color: #fff;
+            font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+            margin: 14px 0 16px;
+        }
+
+        .gwc .gwc-inner h2 em {
+            color: #FFF0CC;
+            font-weight: 400;
+        }
+
+        .gwc .gwc-inner p {
+            max-width: 640px;
+            margin: 0 auto;
+            color: rgba(255, 253, 249, .94);
+            font-size: 1.05rem;
+        }
+
+        .gwc .gwc-inner .gwc-eyebrow {
+            color: #FFF0CC;
+        }
+
+        .gwc .gwc-lamps {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 38px 0 30px;
+            list-style: none;
+            padding: 0;
+        }
+
         .gwc .gwc-lamps li {
-            width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: .95rem;
-            border: 1px solid rgba(255, 240, 204, .55); color: rgba(255, 253, 249, .85);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: .95rem;
+            border: 1px solid rgba(255, 240, 204, .55);
+            color: rgba(255, 253, 249, .85);
             background: rgba(255, 255, 255, .08);
         }
-        .gwc .gwc-lamps li:last-child { background: #FFF8E7; border-color: #FFF8E7; color: var(--g-gold-rich); box-shadow: 0 0 22px rgba(255, 240, 204, .75); }
-        .gwc .gwc-perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
-        .gwc .gwc-perks span { padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 240, 204, .4); font-size: .88rem; color: #FFFDF9; }
-        .gwc .gwc-perks i { color: #FFF0CC; margin-right: 6px; }
+
+        .gwc .gwc-lamps li:last-child {
+            background: #FFF8E7;
+            border-color: #FFF8E7;
+            color: var(--g-gold-rich);
+            box-shadow: 0 0 22px rgba(255, 240, 204, .75);
+        }
+
+        .gwc .gwc-perks {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 26px;
+        }
+
+        .gwc .gwc-perks span {
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .14);
+            border: 1px solid rgba(255, 240, 204, .4);
+            font-size: .88rem;
+            color: #FFFDF9;
+        }
+
+        .gwc .gwc-perks i {
+            color: #FFF0CC;
+            margin-right: 6px;
+        }
 
         /* Register (warm cream & gold cards replacing dark brown) */
-        .gwc .gwc-register { background: var(--g-cream); }
+        .gwc .gwc-register {
+            background: var(--g-cream);
+        }
+
         .gwc .gwc-reg {
-            position: relative; text-align: left; padding: 38px 34px; border-radius: var(--g-radius); overflow: hidden;
+            position: relative;
+            text-align: left;
+            padding: 38px 34px;
+            border-radius: var(--g-radius);
+            overflow: hidden;
             background: linear-gradient(160deg, #FFFDF9 0%, var(--g-sand) 100%);
             border: 1px solid var(--g-line);
-            color: var(--g-ink); box-shadow: var(--g-shadow);
-            display: flex; flex-direction: column;
+            color: var(--g-ink);
+            box-shadow: var(--g-shadow);
+            display: flex;
+            flex-direction: column;
         }
+
         .gwc .gwc-reg::before {
-            content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 4px;
             background: linear-gradient(90deg, var(--g-saffron), var(--g-gold));
         }
+
         .gwc .gwc-reg.evening::before {
             background: linear-gradient(90deg, var(--g-gold-deep), var(--g-amber-deep));
         }
+
         .gwc .gwc-reg::after {
-            content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%;
+            content: "";
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
             background: radial-gradient(circle, rgba(217, 142, 58, .18), transparent 70%);
             pointer-events: none;
         }
-        .gwc .gwc-reg.evening::after { background: radial-gradient(circle, rgba(197, 160, 89, .22), transparent 70%); }
-        .gwc .gwc-reg .gwc-eyebrow { color: var(--g-gold-deep); }
-        .gwc .gwc-reg h3 { color: var(--g-ink); font-size: 1.7rem; margin: 10px 0 8px; }
-        .gwc .gwc-reg .gwc-time { color: var(--g-ink); margin-bottom: 8px; }
-        .gwc .gwc-reg p { color: var(--g-ink-soft); margin-top: 8px; margin-bottom: 26px; flex: 1; }
-        .gwc .gwc-reg .gwc-btn { align-self: flex-start; position: relative; z-index: 1; }
+
+        .gwc .gwc-reg.evening::after {
+            background: radial-gradient(circle, rgba(197, 160, 89, .22), transparent 70%);
+        }
+
+        .gwc .gwc-reg .gwc-eyebrow {
+            color: var(--g-gold-deep);
+        }
+
+        .gwc .gwc-reg h3 {
+            color: var(--g-ink);
+            font-size: 1.7rem;
+            margin: 10px 0 8px;
+        }
+
+        .gwc .gwc-reg .gwc-time {
+            color: var(--g-ink);
+            margin-bottom: 8px;
+        }
+
+        .gwc .gwc-reg p {
+            color: var(--g-ink-soft);
+            margin-top: 8px;
+            margin-bottom: 26px;
+            flex: 1;
+        }
+
+        .gwc .gwc-reg .gwc-btn {
+            align-self: flex-start;
+            position: relative;
+            z-index: 1;
+        }
 
         /* Invite */
         .gwc .gwc-invite {
-            margin: 48px auto 0; max-width: 760px; padding: 32px 34px; border-radius: var(--g-radius); text-align: left;
-            background: #fff; border: 1.5px dashed var(--g-gold);
+            margin: 48px auto 0;
+            max-width: 760px;
+            padding: 32px 34px;
+            border-radius: var(--g-radius);
+            text-align: left;
+            background: #fff;
+            border: 1.5px dashed var(--g-gold);
         }
-        .gwc .gwc-invite-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-        .gwc .gwc-invite-head i { color: var(--g-saffron); font-size: 1.2rem; }
-        .gwc .gwc-invite-head h3 { font-size: 1.3rem; }
+
+        .gwc .gwc-invite-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .gwc .gwc-invite-head i {
+            color: var(--g-saffron);
+            font-size: 1.2rem;
+        }
+
+        .gwc .gwc-invite-head h3 {
+            font-size: 1.3rem;
+        }
+
         .gwc .gwc-quote {
-            font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; color: var(--g-ink);
-            background: var(--g-cream); border-left: 3px solid var(--g-gold); padding: 16px 20px; border-radius: 0 10px 10px 0;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--g-ink);
+            background: var(--g-cream);
+            border-left: 3px solid var(--g-gold);
+            padding: 16px 20px;
+            border-radius: 0 10px 10px 0;
         }
-        .gwc .gwc-copy { margin-top: 18px; padding: 11px 22px; font-size: .9rem; }
+
+        .gwc .gwc-copy {
+            margin-top: 18px;
+            padding: 11px 22px;
+            font-size: .9rem;
+        }
 
         /* Closing line */
         .gwc .gwc-close {
             background: var(--g-sand);
             border-top: 1px solid var(--g-line);
             color: var(--g-gold-rich);
-            text-align: center; padding: 26px 20px;
-            font-family: 'Playfair Display', serif; font-style: italic; letter-spacing: .03em;
+            text-align: center;
+            padding: 26px 20px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            letter-spacing: .03em;
         }
-        .gwc .gwc-close span { color: var(--g-gold-deep); margin: 0 10px; }
+
+        .gwc .gwc-close span {
+            color: var(--g-gold-deep);
+            margin: 0 10px;
+        }
 
         /* Scroll reveal */
-        .gwc .gwc-reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
-        .gwc .gwc-reveal.is-visible { opacity: 1; transform: none; }
+        .gwc .gwc-reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .gwc .gwc-reveal.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
         @media (prefers-reduced-motion: reduce) {
-            .gwc .gwc-reveal { opacity: 1; transform: none; transition: none; }
-            .gwc .gwc-diya .flame { animation: none; }
+            .gwc .gwc-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .gwc .gwc-diya .flame {
+                animation: none;
+            }
         }
 
         /* Responsive */
         @media (max-width: 900px) {
-            .gwc .gwc-grid-3 { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+            .gwc .gwc-grid-3 {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+                margin-left: auto;
+                margin-right: auto;
+            }
         }
+
         @media (max-width: 768px) {
-            .gwc section { padding: 64px 0; }
-            .gwc .gwc-hero { padding: 76px 0 84px; }
-            .gwc .gwc-grid-2 { grid-template-columns: 1fr; }
-            .gwc .gwc-session, .gwc .gwc-reg, .gwc .gwc-invite { padding: 30px 24px; }
-            .gwc .gwc-cta .gwc-btn { width: 100%; max-width: 320px; }
-            .gwc .gwc-lamps li { width: 32px; height: 32px; font-size: .8rem; }
+            .gwc section {
+                padding: 64px 0;
+            }
+
+            .gwc .gwc-hero {
+                padding: 76px 0 84px;
+            }
+
+            .gwc .gwc-grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .gwc .gwc-session,
+            .gwc .gwc-reg,
+            .gwc .gwc-invite {
+                padding: 30px 24px;
+            }
+
+            .gwc .gwc-cta .gwc-btn {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .gwc .gwc-lamps li {
+                width: 32px;
+                height: 32px;
+                font-size: .8rem;
+            }
         }
+        .gwc .gwc-reg .gwc-dates {
+    font-size: 0.9rem;
+    color: var(--g-ink);
+    margin: 4px 0 12px;
+    line-height: 1.5;
+}
+.gwc .gwc-reg .gwc-dates strong {
+    font-weight: 600;
+}
     </style>
 </head>
 
@@ -370,7 +856,8 @@
                             <stop offset="1" stop-color="#A8833D" />
                         </linearGradient>
                     </defs>
-                    <path class="flame" d="M40 4 C47 16 50 23 47 31 C45 36 35 36 33 31 C30 23 34 15 40 4 Z" fill="url(#gwcFlame)" />
+                    <path class="flame" d="M40 4 C47 16 50 23 47 31 C45 36 35 36 33 31 C30 23 34 15 40 4 Z"
+                        fill="url(#gwcFlame)" />
                     <path d="M8 40 H72 C70 56 58 66 40 66 C22 66 10 56 8 40 Z" fill="url(#gwcBowl)" />
                     <path d="M6 40 H74" stroke="#8C6C30" stroke-width="2.5" stroke-linecap="round" />
                     <path d="M26 66 H54" stroke="#8C6C30" stroke-width="3" stroke-linecap="round" />
@@ -381,12 +868,15 @@
                     Read in silence. Write from what stirs. Once a week, together with readers everywhere.
                 </p>
                 <div class="gwc-pills">
-                    <span class="gwc-pill"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> No fee</span>
+                    <span class="gwc-pill"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> No
+                        fee</span>
                     <span class="gwc-pill"><i class="fa-solid fa-feather" aria-hidden="true"></i> No pressure</span>
-                    <span class="gwc-pill"><i class="fa-solid fa-seedling" aria-hidden="true"></i> No experience needed</span>
+                    <span class="gwc-pill"><i class="fa-solid fa-seedling" aria-hidden="true"></i> No experience
+                        needed</span>
                 </div>
                 <div class="gwc-cta">
-                    <a href="#register" class="gwc-btn gwc-btn-gold">Register free <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="#register" class="gwc-btn gwc-btn-gold">Register free <i class="fa-solid fa-arrow-right"
+                            aria-hidden="true"></i></a>
                     <a href="#how" class="gwc-btn gwc-btn-ghost">How it works</a>
                 </div>
                 <p class="gwc-hero-note">
@@ -407,27 +897,34 @@
             <div class="gwc-wrap gwc-center">
                 <div class="gwc-ornament"><i class="fa-solid fa-sun" aria-hidden="true"></i></div>
                 <h2 class="gwc-title">Two Sessions. One Sunday.</h2>
-                <p class="gwc-lead">Begin the day with your pen, close it with the page. Join one, or keep both as your weekend ritual.</p>
+                <p class="gwc-lead">Begin the day with your pen, close it with the page. Join one, or keep both as your
+                    weekend ritual.</p>
 
                 <div class="gwc-grid-2" style="text-align:left;">
                     <article class="gwc-session morning gwc-reveal">
                         <div class="gwc-icon"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></div>
                         <div class="gwc-eyebrow">Morning · 30 min</div>
                         <h3>Gita Inspired Writing</h3>
-                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> Sunday, 7:30 AM CT</div>
-                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 7:00 PM IST · 30 minutes</div>
+                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> Sunday, 7:30 AM CT
+                        </div>
+                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 7:00 PM IST · 30
+                            minutes</div>
                         <p>
-                            Take one verse or idea from your reading and write whatever it opens: a poem, a letter, a paragraph, a question. Share a line if you wish, or keep it private.
+                            Take one verse or idea from your reading and write whatever it opens: a poem, a letter, a
+                            paragraph, a question. Share a line if you wish, or keep it private.
                         </p>
                     </article>
                     <article class="gwc-session evening gwc-reveal">
                         <div class="gwc-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></div>
                         <div class="gwc-eyebrow amber">Evening · 30 min</div>
                         <h3>Silent Gita Reading</h3>
-                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> Sunday, 5:30 PM CT</div>
-                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 5:00 AM IST · 30 minutes</div>
+                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> Sunday, 5:30 PM CT
+                        </div>
+                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 5:00 AM IST · 30
+                            minutes</div>
                         <p>
-                            Cameras optional, mics off. Read any chapter you choose, at your own pace. Tell us which chapter on the sign-in form. That is all.
+                            Cameras optional, mics off. Read any chapter you choose, at your own pace. Tell us which
+                            chapter on the sign-in form. That is all.
                         </p>
                     </article>
                 </div>
@@ -469,11 +966,20 @@
                 <div class="gwc-eyebrow">For our regulars</div>
                 <h2>Show up 10 times. <em>Join the inner circle.</em></h2>
                 <ol class="gwc-lamps" aria-label="Ten sessions to the inner circle">
-                    <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li>
+                    <li>1</li>
+                    <li>2</li>
+                    <li>3</li>
+                    <li>4</li>
+                    <li>5</li>
+                    <li>6</li>
+                    <li>7</li>
+                    <li>8</li>
+                    <li>9</li>
                     <li><i class="fa-solid fa-fire-flame-simple" aria-label="10"></i></li>
                 </ol>
                 <p style="color: #000 !important;">
-                    Regulars who attend 10 sessions receive Beta Reader opportunities for new Sattvic Books titles, free membership in the Reading Club, free books, and more.
+                    Regulars who attend 10 sessions receive Beta Reader opportunities for new Sattvic Books titles, free
+                    membership in the Reading Club, free books, and more.
                 </p>
                 <div class="gwc-perks">
                     <span><i class="fa-solid fa-glasses" aria-hidden="true"></i>Beta Reader</span>
@@ -488,24 +994,41 @@
             <div class="gwc-wrap gwc-center">
                 <div class="gwc-ornament"><i class="fa-solid fa-fire-flame-simple" aria-hidden="true"></i></div>
                 <h2 class="gwc-title">Light the first lamp on December 20.</h2>
-                <p class="gwc-lead">Choose your session and register in under a minute. Your welcome email arrives right away.</p>
+                <p class="gwc-lead">Choose your session and register in under a minute. Your welcome email arrives right
+                    away.</p>
 
                 <div class="gwc-grid-2">
                     <div class="gwc-reg gwc-reveal">
                         <div class="gwc-eyebrow">Sunday morning</div>
-                        <h3>Gita Inspired Writing</h3>
-                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 7:30 AM CT · 30 minutes</div>
-                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 7:00 PM IST · 30 minutes</div>
+                        <h3>Gita Inspired</h3>
+                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 7:30 AM CT · 30
+                            minutes</div>
+                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 7:00 PM IST · 30
+                            minutes</div>
+                        <div class="gwc-dates">
+                            <strong>Dates:</strong> Dec 20, Dec 27, Jan 3, Jan 10, Jan 17, Jan 24, Jan 31, Feb 7, Feb
+                            14, Feb 21
+                        </div>
                         <p>Write from a verse. Bring a pen or an open page.</p>
-                        <a href="https://zfrmz.com/OIRE3PQDBGVviTu7HPN5" target="_blank" class="gwc-btn gwc-btn-gold">Register for Writing <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="https://zfrmz.com/OIRE3PQDBGVviTu7HPN5" target="_blank"
+                            class="gwc-btn gwc-btn-gold">Register for Gita Inspired <i class="fa-solid fa-arrow-right"
+                                aria-hidden="true"></i></a>
                     </div>
                     <div class="gwc-reg evening gwc-reveal">
                         <div class="gwc-eyebrow amber">Sunday evening</div>
                         <h3>Silent Gita Reading</h3>
-                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 5:30 PM CT · 30 minutes</div>
-                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 5:00 AM IST · 30 minutes</div>
+                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 5:30 PM CT · 30
+                            minutes</div>
+                        <div class="gwc-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 5:00 AM IST · 30
+                            minutes</div>
+                        <div class="gwc-dates">
+                            <strong>Dates:</strong> Dec 20, Dec 27, Jan 3, Jan 10, Jan 17, Jan 24, Jan 31, Feb 7, Feb
+                            14, Feb 21
+                        </div>
                         <p>Read any chapter in silence. Tell us which one.</p>
-                        <a href="https://zfrmz.com/7S4td5fOuVtGaiCj8Ic7" target="_blank" class="gwc-btn gwc-btn-gold">Register for Reading <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="https://zfrmz.com/7S4td5fOuVtGaiCj8Ic7" target="_blank"
+                            class="gwc-btn gwc-btn-gold">Register for Reading <i class="fa-solid fa-arrow-right"
+                                aria-hidden="true"></i></a>
                     </div>
                 </div>
 
@@ -514,7 +1037,8 @@
                         <i class="fa-solid fa-hands-holding" aria-hidden="true"></i>
                         <h3>Pass the lamp: invite one friend</h3>
                     </div>
-                    <p class="gwc-quote" id="gwcInviteText">“I’m joining a free 30-minute silent Gita reading and writing circle on Gita Jayanti, December 20. Join me: https://sattvicbooks.com/events”</p>
+                    <p class="gwc-quote" id="gwcInviteText">“I’m joining a free 30-minute silent Gita reading and
+                        writing circle on Gita Jayanti, December 20. Join me: https://sattvicbooks.com/events”</p>
                 </div>
             </div>
         </section>
@@ -658,11 +1182,11 @@
                         setTimeout(function () { label.textContent = 'Copy invite'; }, 2000);
                     };
                     if (navigator.clipboard) {
-                        navigator.clipboard.writeText(text).then(done).catch(function () {});
+                        navigator.clipboard.writeText(text).then(done).catch(function () { });
                     } else {
                         var ta = document.createElement('textarea');
                         ta.value = text; document.body.appendChild(ta); ta.select();
-                        try { document.execCommand('copy'); done(); } catch (e) {}
+                        try { document.execCommand('copy'); done(); } catch (e) { }
                         document.body.removeChild(ta);
                     }
                 });
