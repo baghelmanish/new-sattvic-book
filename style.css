@@ -10159,7 +10159,7 @@ img, video, iframe {
 .press-header-bg,
 .legal-header-bg {
     background: #322214 !important;
-    background: linear-gradient(135deg, #322214 0%, #382618 50%, #20140B 100%) !important;
+    background: linear-gradient(135deg, #D7B347 0%, #74431d 50%, #D7B347 100%) !important;
     position: relative !important;
     overflow: hidden !important;
     padding: 5.5rem 0 4rem 0 !important;
