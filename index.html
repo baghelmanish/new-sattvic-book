@@ -253,6 +253,42 @@
         </div>
     </div>
 
+  
+     <!-- Sattvic Books: Global Search (Pages + Products + Blog) -->
+<section class="sb-search-section " aria-labelledby="sbHeading">
+  <div class="sb-search-head">
+    <h2 id="sbHeading" class="sb-heading">Explore Pages, Books &amp; Reflections</h2>
+    <p class="sb-subtitle">Search across Sattvic Books pages, catalog items, and blog stories</p>
+  </div>
+
+  <form class="sb-search-wrap" role="search" onsubmit="return false;">
+    <div class="sb-search-bar">
+      <input
+        type="text"
+        id="sbQuery"
+        placeholder="Search pages, books, cards, recipes, or blog..."
+        autocomplete="off"
+        aria-label="Search pages, products, and blog"
+      />
+      <button type="button" id="sbClear" class="sb-clear-btn" aria-label="Clear search" style="display:none;">×</button>
+      <button type="submit" id="sbSubmit" class="sb-submit-btn">Search</button>
+    </div>
+
+    <div class="sb-tabs" id="sbTabs" style="display:none;">
+      <button type="button" class="sb-tab active" data-type="all">All</button>
+      <button type="button" class="sb-tab" data-type="Page">Pages</button>
+      <button type="button" class="sb-tab" data-type="Product">Products</button>
+      <button type="button" class="sb-tab" data-type="Blog">Blog</button>
+    </div>
+
+    <div id="sbResults" class="sb-results" aria-live="polite"></div>
+  </form>
+</section>
+
+<link rel="stylesheet" href="/global-search.css" />
+<script src="/global-search.js" defer></script>
+<!-- search -->
+
     <!-- Featured Catalog -->
     <section class="collections section-padding" id="catalogs">
         <span id="catalogues" style="position: absolute; top: -80px;"></span>
@@ -732,5 +768,199 @@
         <span>Download 2026 Catalog (PDF)</span>
     </a>
 </body>
+<!-- search box script -->
+<script>
+(function () {
+  const SB_ITEMS = [
+    // Pages (11)
+    { title: "Home", category: "Page", url: "https://sattvicbooks.com/", keywords: "home sattvic books" },
+    { title: "Shop - Books Catalog", category: "Page", url: "https://sattvicbooks.com/shop/", keywords: "shop store buy catalog" },
+    { title: "Books", category: "Page", url: "https://sattvicbooks.com/books.html", keywords: "books titles authors" },
+    { title: "Events", category: "Page", url: "https://sattvicbooks.com/events.html", keywords: "events launch workshop" },
+    { title: "About Us", category: "Page", url: "https://sattvicbooks.com/about.html", keywords: "about mission team" },
+    { title: "Press Releases", category: "Page", url: "https://sattvicbooks.com/press-releases.html", keywords: "press releases news" },
+    { title: "Media & Press", category: "Page", url: "https://sattvicbooks.com/media-press.html", keywords: "media press coverage" },
+    { title: "Press Kit", category: "Page", url: "https://sattvicbooks.com/press-kit.html", keywords: "press kit logo assets" },
+    { title: "Reading Partners", category: "Page", url: "https://sattvicbooks.com/reading-partners.html", keywords: "reading partners bookstore" },
+    { title: "Press Release: Diwali Launch", category: "Page", url: "https://sattvicbooks.com/press-release-diwali-launch.html", keywords: "diwali launch festival" },
+    { title: "Contact Us", category: "Page", url: "https://sattvicbooks.com/contact.html", keywords: "contact email support" },
+
+    // Blog Posts (10)
+    { title: "15 Minute Evening Reading Ritual", category: "Blog", url: "https://sattvicbooks.com/blog/15-minute-evening-reading-ritual/", keywords: "15 minute evening reading ritual" },
+    { title: "The Sattvic Books Method How To Read For A More Intentional Life", category: "Blog", url: "https://sattvicbooks.com/blog/the-sattvic-books-method-how-to-read-for-a-more-intentional-life/", keywords: "the sattvic books method how to read for a more intentional life" },
+    { title: "Vegetarian Living Made Simple", category: "Blog", url: "https://sattvicbooks.com/blog/vegetarian-living-made-simple/", keywords: "vegetarian living made simple" },
+    { title: "What Is A Sattvic Lifestyle", category: "Blog", url: "https://sattvicbooks.com/blog/what-is-a-sattvic-lifestyle/", keywords: "what is a sattvic lifestyle" },
+    { title: "A Gift Guide For Mindful Readers", category: "Blog", url: "https://sattvicbooks.com/blog/a-gift-guide-for-mindful-readers/", keywords: "a gift guide for mindful readers" },
+    { title: "Can Reading The Right Books Change Your Life", category: "Blog", url: "https://sattvicbooks.com/blog/can-reading-the-right-books-change-your-life/", keywords: "can reading the right books change your life" },
+    { title: "Kalidasas Meghadootam", category: "Blog", url: "https://sattvicbooks.com/blog/kalidasas-meghadootam/", keywords: "kalidasas meghadootam" },
+    { title: "Grateful Diary Vs Gratitude Journal", category: "Blog", url: "https://sattvicbooks.com/blog/grateful-diary-vs-gratitude-journal/", keywords: "grateful diary vs gratitude journal" },
+    { title: "Grateful Diary Prompts For More Mindful Daily Reflection", category: "Blog", url: "https://sattvicbooks.com/blog/grateful-diary-prompts-for-more-mindful-daily-reflection/", keywords: "grateful diary prompts for more mindful daily reflection" },
+    { title: "How To Start A Gratitude Journal Diary", category: "Blog", url: "https://sattvicbooks.com/blog/how-to-start-a-gratitude-journal-diary/", keywords: "how to start a gratitude journal diary" },
+
+    // Products (68)
+    { title: "Shop", category: "Product", url: "https://sattvicbooks.com/blog/shop/", keywords: "shop" },
+    { title: "The Temple Dancers Secret", category: "Product", url: "https://sattvicbooks.com/blog/product/the-temple-dancers-secret/", keywords: "temple dancers secret" },
+    { title: "The Gift That Became A Tree", category: "Product", url: "https://sattvicbooks.com/blog/product/the-gift-that-became-a-tree/", keywords: "gift became tree" },
+    { title: "Navadurga Coloring Book", category: "Product", url: "https://sattvicbooks.com/blog/product/navadurga-coloring-book/", keywords: "navadurga coloring book" },
+    { title: "Sattvic Smoothies For Healing And Detox", category: "Product", url: "https://sattvicbooks.com/blog/product/sattvic-smoothies-for-healing-and-detox/", keywords: "smoothies healing detox" },
+    { title: "Om A Creation Story", category: "Product", url: "https://sattvicbooks.com/blog/product/om-a-creation-story/", keywords: "om creation story" },
+    { title: "Sri Lakṣmi Chaturviṃsati Namavali", category: "Product", url: "https://sattvicbooks.com/blog/product/sri-lak%e1%b9%a3mi-chaturvi%e1%b9%83sati-namavali/", keywords: "lakshmi chaturvimsati namavali" },
+    { title: "Amazing Navaratri Experience", category: "Product", url: "https://sattvicbooks.com/blog/product/amazing-navaratri-experience/", keywords: "navaratri experience" },
+    { title: "Gift Card", category: "Product", url: "https://sattvicbooks.com/blog/product/gift-card/", keywords: "gift card" },
+    { title: "The Garden Inside You", category: "Product", url: "https://sattvicbooks.com/blog/product/the-garden-inside-you/", keywords: "garden inside you" },
+    { title: "Sattvic Wellness Collection", category: "Product", url: "https://sattvicbooks.com/blog/product/sattvic-wellness-collection/", keywords: "wellness collection" },
+    { title: "Ganesha Blessing Cards 5 Deck Divine Collection", category: "Product", url: "https://sattvicbooks.com/blog/product/ganesha-blessing-cards-5-deck-divine-collection/", keywords: "ganesha blessing cards 5 deck" },
+    { title: "Mahashivaratri Coloring Pages", category: "Product", url: "https://sattvicbooks.com/blog/product/mahashivaratri-coloring-pages/", keywords: "mahashivaratri coloring pages" },
+    { title: "Embrace Intensity In Life", category: "Product", url: "https://sattvicbooks.com/blog/product/embrace-intensity-in-life/", keywords: "embrace intensity life" },
+    { title: "Ganesha Coloring Book", category: "Product", url: "https://sattvicbooks.com/blog/product/ganesha-coloring-book/", keywords: "ganesha coloring book" },
+    { title: "Charcuterie For The Soul", category: "Product", url: "https://sattvicbooks.com/blog/product/charcuterie-for-the-soul/", keywords: "charcuterie soul" },
+    { title: "Sattvic Breakfast Recipes", category: "Product", url: "https://sattvicbooks.com/blog/product/sattvic-breakfast-recipes/", keywords: "breakfast recipes" },
+    { title: "Everyday Global Rice Family Favorite Vegetarian Recipes", category: "Product", url: "https://sattvicbooks.com/blog/product/everyday-global-rice-family-favorite-vegetarian-recipes/", keywords: "global rice vegetarian recipes" },
+    { title: "Vegan Christmas Baking", category: "Product", url: "https://sattvicbooks.com/blog/product/vegan-christmas-baking/", keywords: "vegan christmas baking" },
+    { title: "Mini Book Sattvic Detox", category: "Product", url: "https://sattvicbooks.com/blog/product/mini-book-sattvic-detox/", keywords: "mini book detox" },
+    { title: "High Protein Sattvic Recipes", category: "Product", url: "https://sattvicbooks.com/blog/product/high-protein-sattvic-recipes/", keywords: "high protein recipes" },
+    { title: "Sattvic Lunch Box Recipes", category: "Product", url: "https://sattvicbooks.com/blog/product/sattvic-lunch-box-recipes/", keywords: "lunch box recipes" },
+    { title: "Guru Purnima Coloring Book", category: "Product", url: "https://sattvicbooks.com/blog/product/guru-purnima-coloring-book/", keywords: "guru purnima coloring book" },
+    { title: "Vasant Panchami Coloring Pages", category: "Product", url: "https://sattvicbooks.com/blog/product/vasant-panchami-coloring-pages/", keywords: "vasant panchami coloring" },
+    { title: "Diwali 2023 Kanaka Dhara Stotram", category: "Product", url: "https://sattvicbooks.com/blog/product/diwali-2023-kanaka-dhara-stotram/", keywords: "diwali kanaka dhara stotram" },
+    { title: "Free Diwali Coloring Pages", category: "Product", url: "https://sattvicbooks.com/blog/product/free-diwali-coloring-pages/", keywords: "free diwali coloring" },
+    { title: "Sri Rama Coloring Pages", category: "Product", url: "https://sattvicbooks.com/blog/product/sri-rama-coloring-pages/", keywords: "sri rama coloring" },
+    { title: "Om Workbook", category: "Product", url: "https://sattvicbooks.com/blog/product/om-workbook/", keywords: "om workbook" },
+    { title: "Pollinator Patrol", category: "Product", url: "https://sattvicbooks.com/blog/product/pollinator-patrol/", keywords: "pollinator patrol" },
+    { title: "When The People Asked For Day A Cherokee Story", category: "Product", url: "https://sattvicbooks.com/blog/product/when-the-people-asked-for-day-a-cherokee-story/", keywords: "cherokee story" },
+    { title: "Hindu Temple A Sacred Sanctuary", category: "Product", url: "https://sattvicbooks.com/blog/product/hindu-temple-a-sacred-sanctuary/", keywords: "hindu temple sanctuary" },
+    { title: "Gauri Ganesh Digital Kirtan Picture Book", category: "Product", url: "https://sattvicbooks.com/blog/product/gauri-ganesh-digital-kirtan-picture-book/", keywords: "gauri ganesh kirtan" },
+    { title: "The Talking Cow And The Tree That Mooed", category: "Product", url: "https://sattvicbooks.com/blog/product/the-talking-cow-and-the-tree-that-mooed/", keywords: "talking cow tree mooved" },
+    { title: "Meghadootam The Cloud Messenger", category: "Product", url: "https://sattvicbooks.com/blog/product/meghadootam-the-cloud-messenger/", keywords: "meghadootam cloud messenger" },
+    { title: "Ganesha Blessing Cards Love Happiness", category: "Product", url: "https://sattvicbooks.com/blog/product/ganesha-blessing-cards-love-happiness/", keywords: "ganesha cards love happiness" },
+    { title: "Ganesha Blessing Cards Courage Success", category: "Product", url: "https://sattvicbooks.com/blog/product/ganesha-blessing-cards-courage-success/", keywords: "ganesha cards courage success" },
+    { title: "Ganesha Blessing Cards Abundance Prosperity", category: "Product", url: "https://sattvicbooks.com/blog/product/ganesha-blessing-cards-abundance-prosperity/", keywords: "ganesha cards abundance prosperity" },
+    { title: "Ganesha Blessing Cards Peace Protection", category: "Product", url: "https://sattvicbooks.com/blog/product/ganesha-blessing-cards-peace-protection/", keywords: "ganesha cards peace protection" },
+    { title: "Ganesha Blessing Cards Divine Wisdom", category: "Product", url: "https://sattvicbooks.com/blog/product/ganesha-blessing-cards-divine-wisdom/", keywords: "ganesha cards divine wisdom" },
+    { title: "The Doulas Silence", category: "Product", url: "https://sattvicbooks.com/blog/product/the-doulas-silence/", keywords: "doulas silence" },
+    { title: "The Miracle Manifestation With Ganesha", category: "Product", url: "https://sattvicbooks.com/blog/product/the-miracle-manifestation-with-ganesha/", keywords: "miracle manifestation ganesha" },
+    { title: "The Mathematicians Proof", category: "Product", url: "https://sattvicbooks.com/blog/product/the-mathematicians-proof/", keywords: "mathematicians proof" },
+    { title: "The Coral Keeper", category: "Product", url: "https://sattvicbooks.com/blog/product/the-coral-keeper/", keywords: "coral keeper" },
+    { title: "The Accountants Ledger", category: "Product", url: "https://sattvicbooks.com/blog/product/the-accountants-ledger/", keywords: "accountants ledger" },
+    { title: "Clay Ash", category: "Product", url: "https://sattvicbooks.com/blog/product/clay-ash/", keywords: "clay ash" },
+    { title: "Thirteen Cradles", category: "Product", url: "https://sattvicbooks.com/blog/product/thirteen-cradles/", keywords: "thirteen cradles" },
+    { title: "28 Day Gratitude Journal Challenge", category: "Product", url: "https://sattvicbooks.com/blog/product/28-day-gratitude-journal-challenge/", keywords: "gratitude journal challenge" },
+    { title: "Mayoor Healing Book", category: "Product", url: "https://sattvicbooks.com/blog/product/mayoor-healing-book/", keywords: "mayoor healing book" },
+    { title: "The Recipe Keeper", category: "Product", url: "https://sattvicbooks.com/blog/product/the-recipe-keeper/", keywords: "recipe keeper" },
+    { title: "Navadurga Aradhana Book", category: "Product", url: "https://sattvicbooks.com/blog/product/navadurga-aradhana-book/", keywords: "navadurga aradhana book" },
+    { title: "Tulasi Healing Book", category: "Product", url: "https://sattvicbooks.com/blog/product/tulasi-healing-book/", keywords: "tulasi healing book" },
+    { title: "Healing Book Banyan", category: "Product", url: "https://sattvicbooks.com/blog/product/healing-book-banyan/", keywords: "healing book banyan" },
+    { title: "Healing Book Lotus", category: "Product", url: "https://sattvicbooks.com/blog/product/healing-book-lotus/", keywords: "healing book lotus" },
+    { title: "The Sattvic Soirees", category: "Product", url: "https://sattvicbooks.com/blog/product/the-sattvic-soirees/", keywords: "sattvic soirees" },
+    { title: "Complete Healing Fiction Collection Bundle Of 5 Ebooks", category: "Product", url: "https://sattvicbooks.com/blog/product/complete-healing-fiction-collection-bundle-of-5-ebooks/", keywords: "healing fiction bundle ebooks" },
+    { title: "Power Words From The Gita", category: "Product", url: "https://sattvicbooks.com/blog/product/power-words-from-the-gita/", keywords: "power words gita" },
+    { title: "Sattvic Mango Recipes", category: "Product", url: "https://sattvicbooks.com/blog/product/sattvic-mango-recipes/", keywords: "mango recipes" },
+    { title: "Quick Sattvic Recipes For One", category: "Product", url: "https://sattvicbooks.com/blog/product/quick-sattvic-recipes-for-one/", keywords: "quick recipes one" },
+    { title: "Sattvic Mocktails", category: "Product", url: "https://sattvicbooks.com/blog/product/sattvic-mocktails/", keywords: "mocktails" },
+    { title: "Sattvic Sunrise", category: "Product", url: "https://sattvicbooks.com/blog/product/sattvic-sunrise/", keywords: "sunrise" },
+    { title: "Sattvic Baking Cookbook", category: "Product", url: "https://sattvicbooks.com/blog/product/sattvic-baking-cookbook/", keywords: "baking cookbook" },
+    { title: "Sattvic Salads", category: "Product", url: "https://sattvicbooks.com/blog/product/sattvic-salads/", keywords: "salads" },
+    { title: "Peepal Healing Book", category: "Product", url: "https://sattvicbooks.com/blog/product/peepal-healing-book/", keywords: "peepal healing book" },
+    { title: "Tasty Pongal Treats", category: "Product", url: "https://sattvicbooks.com/blog/product/tasty-pongal-treats/", keywords: "pongal treats" },
+    { title: "Vegan Meal Planner", category: "Product", url: "https://sattvicbooks.com/blog/product/vegan-meal-planner/", keywords: "vegan meal planner" },
+    { title: "The Rice That Grew", category: "Product", url: "https://sattvicbooks.com/blog/product/the-rice-that-grew/", keywords: "rice that grew" },
+    { title: "Gita Micro Meditations", category: "Product", url: "https://sattvicbooks.com/blog/product/gita-micro-meditations/", keywords: "gita micro meditations" },
+    { title: "Wisdom Of Gita Cards", category: "Product", url: "https://sattvicbooks.com/blog/product/wisdom-of-gita-cards/", keywords: "wisdom gita cards" }
+  ];
+
+  const form = document.querySelector(".sb-search-wrap");
+  const input = document.getElementById("sbQuery");
+  const clearBtn = document.getElementById("sbClear");
+  const tabsWrap = document.getElementById("sbTabs");
+  const resultsEl = document.getElementById("sbResults");
+  let activeType = "all";
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (m) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+    });
+  }
+
+  function render() {
+    const q = input.value.trim().toLowerCase();
+    clearBtn.style.display = q ? "inline-flex" : "none";
+    tabsWrap.style.display = q ? "flex" : "none";
+
+    if (!q) {
+      resultsEl.style.display = "none";
+      resultsEl.innerHTML = "";
+      return;
+    }
+
+    const tokens = q.split(/\s+/);
+    const matches = SB_ITEMS.filter(function (item) {
+      if (activeType !== "all" && item.category !== activeType) return false;
+      const hay = (item.title + " " + item.keywords + " " + item.category).toLowerCase();
+      return tokens.every(function (t) { return hay.includes(t); });
+    });
+
+    const pages = matches.filter(function (x) { return x.category === "Page"; });
+    const products = matches.filter(function (x) { return x.category === "Product"; }).slice(0, 15);
+    const blogs = matches.filter(function (x) { return x.category === "Blog"; }).slice(0, 10);
+
+    let html = "";
+    if (pages.length) {
+      html += '<div class="sb-group">Pages (' + pages.length + ")</div>" +
+        pages.map(function (x) {
+          return '<a class="sb-item" href="' + esc(x.url) + '"><span>' + esc(x.title) + '</span><span class="sb-badge">Page</span></a>';
+        }).join("");
+    }
+    if (products.length) {
+      html += '<div class="sb-group">Products (' + products.length + ")</div>" +
+        products.map(function (x) {
+          return '<a class="sb-item" href="' + esc(x.url) + '"><span>' + esc(x.title) + '</span><span class="sb-badge">Product</span></a>';
+        }).join("");
+    }
+    if (blogs.length) {
+      html += '<div class="sb-group">Blog (' + blogs.length + ")</div>" +
+        blogs.map(function (x) {
+          return '<a class="sb-item" href="' + esc(x.url) + '"><span>' + esc(x.title) + '</span><span class="sb-badge">Blog</span></a>';
+        }).join("");
+    }
+
+    resultsEl.innerHTML = html || '<div class="sb-empty">No matching page, product, or blog for "' + esc(q) + '"</div>';
+    resultsEl.style.display = "block";
+  }
+
+  input.addEventListener("input", render);
+
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      render();
+    });
+  }
+
+  clearBtn.addEventListener("click", function () {
+    input.value = "";
+    activeType = "all";
+    tabsWrap.querySelectorAll(".sb-tab").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.type === "all");
+    });
+    render();
+    input.focus();
+  });
+
+  tabsWrap.addEventListener("click", function (e) {
+    const btn = e.target.closest(".sb-tab");
+    if (!btn) return;
+    activeType = btn.dataset.type;
+    tabsWrap.querySelectorAll(".sb-tab").forEach(function (b) {
+      b.classList.toggle("active", b === btn);
+    });
+    render();
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".sb-search-section")) resultsEl.style.display = "none";
+  });
+})();
+</script>
+    <!-- search -->
 </html>
 
