@@ -644,32 +644,55 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 13. Freebie / Giveaway Direct Downloads Handler
+    const FREEBIE_DOWNLOADS = {
+        'The Sattvic Method Sample Chapter': {
+            url: 'https://sattvicbooks.com/blog/wp-content/uploads/2026/12/TalkingCow-Final_compressed-1-images-0.pdf',
+            filename: 'The-Sattvic-Method-Sample-Chapter.pdf'
+        },
+        '21-Day Mindful Habit Tracker': {
+            url: 'https://sattvicbooks.com/blog/wp-content/uploads/2026/12/Sattvic_21-Day_Mindful_Habit_Tracker.pdf',
+            filename: 'Sattvic_21-Day_Mindful_Habit_Tracker.pdf'
+        },
+        'Sacred Mantra Wallpapers Pack': {
+            url: 'https://sattvicbooks.com/blog/wp-content/uploads/2026/12/Sacred-Mantra-Nature-Wallpapers.pdf',
+            filename: 'Sacred-Mantra-Nature-Wallpapers.pdf'
+        },
+        'Sattvic Wisdom Bookmarks Set': {
+            url: 'https://sattvicbooks.com/blog/wp-content/uploads/2026/12/Sattvic-Wisdom-Bookmarks-Set.jpeg',
+            filename: 'Sattvic-Wisdom-Bookmarks-Set.pdf'
+        }
+    };
+
     const freebieBtns = document.querySelectorAll('.trigger-freebie');
     freebieBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
             const itemTitle = btn.getAttribute('data-title') || 'Free Resource';
-            
-            // Create dummy file download
-            const dummyBlob = new Blob([
-                `Sattvic Books Freebie Resource: ${itemTitle}\nThank you for choosing Sattvic Books!`
-            ], { type: 'text/plain' });
-            const blobUrl = URL.createObjectURL(dummyBlob);
+            const mapped = FREEBIE_DOWNLOADS[itemTitle] || FREEBIE_DOWNLOADS['The Sattvic Method Sample Chapter'];
+            const fileUrl =
+                btn.getAttribute('data-download-url') ||
+                btn.getAttribute('data-pdf-url') ||
+                mapped.url;
+            const fileName =
+                btn.getAttribute('data-filename') ||
+                mapped.filename;
+
             const a = document.createElement('a');
-            a.href = blobUrl;
-            a.download = `${itemTitle.replace(/\s+/g, '_')}.txt`;
+            a.href = fileUrl;
+            a.download = fileName;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
             document.body.appendChild(a);
             a.click();
-            document.body.removeChild(a);
+            a.remove();
 
             showActionModal(
-                '<i class="fa-solid fa-circle-check" style="color: var(--clr-gold);"></i>',
+                '<i class="fa-solid fa-file-pdf" style="color: var(--clr-gold);"></i>',
                 'Download Started!',
-                `Your free download for <strong>${itemTitle}</strong> has begun. Enjoy your mindful reading!`
+                `Your free PDF for <strong>${itemTitle}</strong> has started. <div style="margin-top:0.85rem;"><a href="${fileUrl}" target="_blank" rel="noopener noreferrer" download="${fileName}" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">Open / Download PDF</a></div>`
             );
         });
     });
-
     // 14. Action Modal Helpers (RSVP, Course Enrollment, Discussion Modals)
     const actionModal = document.getElementById('actionModal');
     const closeActionModal = document.getElementById('closeActionModal');
