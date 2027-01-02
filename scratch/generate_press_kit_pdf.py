@@ -115,7 +115,7 @@ def create_press_kit():
     draw.text((w // 2, by), "Digital Press Assets, Headshots & High-Res Covers: https://sattvicbooks.com/press-kit.html", font=f_small, fill="#FAF6EE", anchor="mm")
 
     # Bottom footer text
-    draw.text((w // 2, h - 60), "© 2026 Sattvic Books | The Sattvic Method Company. All Rights Reserved.", font=f_small, fill="#855E20", anchor="mm")
+    draw.text((w // 2, h - 60), "© 2027 Sattvic Books | The Sattvic Method Company. All Rights Reserved.", font=f_small, fill="#855E20", anchor="mm")
 
     output_path = "D:/Sattvic Books/assets/press-pack-sample.pdf"
     im.save(output_path, "PDF", resolution=150.0)
